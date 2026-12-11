@@ -15,11 +15,11 @@ and finds where — and why — time is lost.
 
 | # | Finding | Evidence |
 |---|---------|----------|
-| 1 | **"Closed" is an automatic batch step, not real work.** Measuring until *Closed* overstates handling time ~6×. | 0.2% of tickets closed < 14 days after resolution; 1,297 closed *exactly* 15.00 days after; most closures happen on Saturdays |
+| 1 | **"Closed" looks like an automatic batch step, not real work.** Measuring until *Closed* overstates handling time ~6×. | Median time to close 39.9 days vs. time to resolve 6.7 days; only 0.2% of tickets closed < 14 days after resolution; 1,297 resolve-to-close gaps of 15.00 days (to two decimals) and a second cluster at 30 days; Saturday is the most frequent closure day (24%). Consistent with a scheduled batch close, to be confirmed with the system owner |
 | 2 | **The process is standardised.** One "happy path" covers more than half of all tickets. | 181 variants; top 1 = 55.6%, top 10 = 87.7%; a simple model fits 95.9% of tickets (fitness 0.997, precision 0.889) |
-| 3 | **"Wait" is the main driver of slow tickets.** | 27% of tickets; median time to resolve **19.8 vs. 2.9 days** (6.8×) |
+| 3 | **"Wait" is associated with the slowest tickets.** | 27% of tickets; median time to resolve **19.8 vs. 2.9 days** with vs. without a *Wait* (6.8×) |
 | 4 | **A long tail of tickets is never picked up quickly.** | Median pick-up 6 h, but 17% wait > 7 days and cause 77% of all pick-up time |
-| 5 | **Rework multiplies resolution time.** | 19% of tickets repeat a core step; ~4× slower even without waiting |
+| 5 | **Rework multiplies resolution time.** | 19% of tickets repeat a core step; median time to resolve 3.2× longer overall (15.9 vs. 5.0 days), 3.7× among tickets without any *Wait* (8.2 vs. 2.2 days) |
 | 6 | **2013 looks very different** and should be checked with the process owner. | Median TTR 3.1 d (2012) → 22 d (2013); share of tickets on *Wait* 21% → 54% |
 
 ### Recommendations
@@ -71,7 +71,7 @@ The full analysis with all outputs is in
 
 ## Run it yourself
 
-Requirements: Python 3.10+ and [Graphviz](https://graphviz.org/download/) (needed by pm4py to draw models).
+Requirements: Python 3.11+ and [Graphviz](https://graphviz.org/download/) (needed by pm4py to draw models).
 
 ```bash
 git clone https://github.com/nguyenngocdangvyn2003-tech/helpdesk-process-mining.git
